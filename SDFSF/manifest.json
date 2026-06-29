@@ -1,0 +1,22 @@
+{
+  "name": "Retro CMD Clock",
+  "short_name": "CMD Clock",
+  "description": "A retro CMD-styled glowing green digital clock utilizing DotGothic16 font.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0f0a",
+  "theme_color": "#0c0f0a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

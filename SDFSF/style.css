@@ -1,0 +1,90 @@
+/* Core CSS Variables */
+:root {
+    --bg-color: #0c0f0a;
+    --text-color: #33ff33;
+    --text-glow: 0 0 6px rgba(51, 255, 51, 0.7), 0 0 20px rgba(51, 255, 51, 0.4);
+}
+
+/* Base resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'DotGothic16', 'Courier Prime', Courier, monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* CRT Screen Effects */
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.8) 120%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18),
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 9;
+    animation: scanline-flicker 0.15s infinite;
+}
+
+@keyframes scanline-flicker {
+    0% { opacity: 0.97; }
+    50% { opacity: 1; }
+    100% { opacity: 0.98; }
+}
+
+/* Clock Layout */
+.clock-display {
+    text-align: center;
+    z-index: 5;
+}
+
+.time-segment {
+    font-size: 15vw; /* Scale dynamically with viewport width */
+    max-font-size: 160px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    line-height: 1;
+    text-shadow: var(--text-glow);
+    animation: time-pulse 2s infinite ease-in-out;
+    user-select: none;
+}
+
+/* Pulsing phosphor glow */
+@keyframes time-pulse {
+    0%, 100% {
+        text-shadow: var(--text-glow);
+        filter: brightness(1);
+    }
+    50% {
+        text-shadow: 0 0 12px var(--text-color), 0 0 30px var(--text-color);
+        filter: brightness(1.2);
+    }
+}

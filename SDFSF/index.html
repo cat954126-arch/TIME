@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro CMD Clock</title>
+    <!-- Import DotGothic16 and Courier Prime -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0f0a">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body class="theme-green">
+    <!-- CRT Screen effects -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+    
+    <!-- Main digital clock display (No terminal frame borders) -->
+    <div class="clock-display">
+        <div class="time-segment" id="clock-time">00:00:00</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
